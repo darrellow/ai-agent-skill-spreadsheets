@@ -1,9 +1,9 @@
-# Spreadsheet reconciliation agent skill
+# Spreadsheet agent skill
 
-Use this skill to compare sheets with formulas and retain an audit trail for missing records, duplicates, zero amounts, and signed differences.
+Build workbooks from source tables, repair formulas, summarize data with pivots, and reconcile records. The skill includes a [settlement example](examples/settlement-sheet.md) with formulas you can fill down in Excel or Google Sheets.
 
-Place the repository folder in your agent's skill search path, or supply [SKILL.md](SKILL.md) with the two sheet layouts. Include your spreadsheet application and the business meaning of a repeated key.
+Place the repository folder in your agent's skill search path, or supply [SKILL.md](SKILL.md) with a workbook or sample sheet layouts. Name the application and describe the output that readers need.
 
 **Example prompt**
 
-> Compare the expected deposits sheet with the bank export in Excel. A deposit can settle in installments. Show unexpected bank rows and give me formulas I can fill down.
+> Update this quarterly budget workbook so department totals expand with new expense rows. Preserve the existing summary layout and verify the formulas after adding a sample row.

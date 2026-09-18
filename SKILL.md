@@ -1,15 +1,24 @@
 ---
 name: ai-agent-skill-spreadsheets
-description: Build and verify spreadsheet reconciliation formulas when two sheets must match on keys and unmatched, duplicate, or zero-valued records need distinct handling.
+description: Create, repair, and analyze spreadsheets using workbook structure, formulas, lookups, pivots, validation, and reconciliation appropriate to the user's spreadsheet application.
 ---
 
-# Reconcile spreadsheet tables
+# Spreadsheet work
 
-Identify the spreadsheet application, actual column headers, range extent, and row represented by each table. Preserve source identifiers such as account codes with leading zeros. Establish whether repeated keys represent legitimate transactions or duplicated export rows.
+Identify the target application and file format. Inspect sheets, tables, named ranges, formulas, validation rules, and outputs that depend on the cells being changed. For a new workbook, define the source row, units, editable inputs, and outputs before laying out sheets. Keep an existing workbook's conventions where they serve the task.
 
-1. Choose the reconciliation grain and coverage. If both sides can contain extra keys, construct the output key list from the union of both sides. A one-way review can instead use the requested source as its driving list.
-2. Count matches before selecting a formula. Use the [key checks](references/key-checks.md) to distinguish uniqueness, multiple legitimate contributions, and missing records. Add range checks when the source has blanks or invalid amounts.
-3. Put the result in a new column or output area selected for the task. Anchor source ranges, leave the current row key relative, and keep numeric variance separate from status text.
-4. Copy through the intended rows, recalculate in the target application and check at least one matched key, a missing key, and a genuine zero when present. Follow the [control totals](references/control-totals.md) for a two-way match.
+## Choose the spreadsheet operation
 
-The [settlement example](examples/settlement-sheet.md) gives exact cells and expected results for one-to-many matching.
+- **Structure or import data.** Give source tables one row per record and one field per column. Preserve leading zeros in identifiers and verify date parsing and decimal separators against source samples. Use validation or explicit types for editable inputs where invalid values would affect results.
+- **Calculate or repair formulas.** Identify the first incorrect result and evaluate its inputs. Anchor constants or lookup ranges while keeping row and column references relative where filling requires it. Use structured or expanding ranges when the source grows and the target application supports them. Surface missing inputs before wrapping formulas in broad error handling.
+- **Look up or match records.** Check key uniqueness and specify exact or approximate matching according to the task. For approximate lookup, check the selected function's ordering requirements. Use the [two-sheet reconciliation guide](references/reconcile-two-sheets.md) for missing, repeated, or unexpected records.
+- **Summarize or model.** Choose a pivot for interactive grouping and drill-down, conditional aggregation for fixed layouts, or a scenario table when assumptions drive projections. Document units and periods on editable assumptions. Compute totals from underlying counts when showing weighted rates.
+- **Present results.** Format numbers according to their meaning, keep units visible, and align filters across summaries. Choose a chart only when it answers the reader's question more clearly than the values table.
+
+## Verify the workbook
+
+Recalculate in a compatible engine when available. Inspect first, middle and last filled rows, zero or blank inputs, and source-range endpoints. Check a headline output by hand or independent aggregation. Confirm that charts, pivots and references still point to the intended ranges after structural edits. If the editor writes formulas without calculating them, distinguish saved formulas from verified values in the handoff.
+
+**Example request**
+
+> Build a monthly inventory workbook from the receipts and sales exports. Let me enter a new month, summarize ending inventory by SKU, and flag negative stock.
